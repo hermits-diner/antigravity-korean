@@ -24,3 +24,6 @@ app.asar
 *.jpeg
 *.png
 *.zip
+
+# Installer output
+dist/
