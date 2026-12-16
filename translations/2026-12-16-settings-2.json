@@ -1,0 +1,18 @@
+{
+  "exact": {
+    "Environment": "실행 환경",
+    "Remote Agents Data": "원격 에이전트 데이터",
+    "Delete all Remote Agents data": "원격 에이전트 데이터를 모두 삭제합니다",
+    "Delete All Data": "모든 데이터 삭제",
+    "Permissions": "권한",
+    "Configure what the agent can do in local and remote conversations.": "로컬 대화와 원격 대화에서 에이전트가 할 수 있는 작업을 설정합니다.",
+    "This computer": "이 컴퓨터",
+    "Remote": "원격",
+    "Controls permissions for remote conversations.": "원격 대화의 권한을 설정합니다.",
+    "Turbo": "터보",
+    "Advanced": "고급",
+    "Build With Google plugins": "Build With Google 플러그인",
+    "Browsing data": "인터넷 사용 기록 데이터",
+    "Clear history, cookies and site data from the built-in browser, or manage cookies for each site.": "내장 브라우저의 방문 기록, 쿠키, 사이트 데이터를 지우거나 사이트별 쿠키를 관리합니다."
+  }
+}
