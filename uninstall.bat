@@ -24,6 +24,7 @@ echo [2/4] Antigravity 2.0 원본 파일을 복원합니다...
 if exist "%APP20_DIR%\app.asar.original.bak" (
     copy /y "%APP20_DIR%\app.asar.original.bak" "%APP20_DIR%\app.asar" >nul
     del /f /q "%APP20_DIR%\korean_dict.json" >nul 2>&1
+    del /f /q "%APP20_DIR%\standalone_injector.js" >nul 2>&1
     echo      - Antigravity 2.0 app.asar 원본 복원 완료.
 )
 echo.

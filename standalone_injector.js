@@ -8,6 +8,17 @@
     OFF: 'off'
   };
 
+  // utils.js에서 넘겨받은 사전 기본 모드 (__dict_mode)
+  // install.bat에서 1번을 골랐으면 __dict_mode='korean', 2번을 골랐으면 __dict_mode='bilingual'
+  const currentDictMode = window.__dict_mode || window.__default_lang_mode || 'korean';
+  const savedDictMode = localStorage.getItem('antigravity_dict_mode');
+
+  // install.bat 재실행 등으로 사전 모드가 변경되었으면 localStorage도 자동 동기화!
+  if (savedDictMode !== currentDictMode) {
+    localStorage.setItem('antigravity_dict_mode', currentDictMode);
+    localStorage.setItem('antigravity_i18n_mode', currentDictMode);
+  }
+
   // 전역 모드 스위처 등록
   window.__antigravity_set_lang_mode = function (mode) {
     if (Object.values(MODES).includes(mode)) {
@@ -18,7 +29,7 @@
   };
 
   window.__antigravity_get_lang_mode = function () {
-    return localStorage.getItem('antigravity_i18n_mode') || window.__default_lang_mode || 'bilingual';
+    return localStorage.getItem('antigravity_i18n_mode') || currentDictMode;
   };
 
   const currentMode = window.__antigravity_get_lang_mode();

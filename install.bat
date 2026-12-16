@@ -84,23 +84,18 @@ echo.
 
 echo [2/5] Antigravity 2.0 (데스크톱 앱) 언어 패치를 적용합니다...
 if exist "%APP20_DIR%" (
-    if exist "%APP20_DIR%\app.asar" (
-        if not exist "%APP20_DIR%\app.asar.original.bak" (
-            copy /y "%APP20_DIR%\app.asar" "%APP20_DIR%\app.asar.original.bak" >nul
-            echo      - 원본 백업 생성 완료: app.asar.original.bak
-        )
-    )
-    if exist "%~dp0app.asar" (
-        copy /y "%~dp0app.asar" "%APP20_DIR%\app.asar" >nul
-        if exist "%~dp0korean_dict.json" (
-            copy /y "%~dp0korean_dict.json" "%APP20_DIR%\korean_dict.json" >nul
-        )
-        if exist "%~dp0standalone_injector.js" (
-            copy /y "%~dp0standalone_injector.js" "%APP20_DIR%\standalone_injector.js" >nul
-        )
+    rem 설치된 최신 app.asar에 직접 주입합니다. 앱이 업데이트돼도 다시 실행하면 됩니다.
+    rem Node.js 대신 앱 실행 파일을 Node 모드로 씁니다.
+    set "ELECTRON_RUN_AS_NODE=1"
+    "%APP20_EXE%" "%~dp0patch_asar.js" "%APP20_DIR%"
+    set "PATCH_RESULT=!errorlevel!"
+    set "ELECTRON_RUN_AS_NODE="
+    if "!PATCH_RESULT!"=="0" (
+        copy /y "%~dp0korean_dict.json" "%APP20_DIR%\korean_dict.json" >nul
+        copy /y "%~dp0standalone_injector.js" "%APP20_DIR%\standalone_injector.js" >nul
         echo      - Antigravity 2.0 UI 패치 적용 완료 (!LANG_MODE_NAME!).
     ) else (
-        echo      - [안내] 패치 파일(app.asar)을 찾을 수 없어 건너뜁니다.
+        echo      - [오류] app.asar 패치에 실패했습니다. 앱은 원래 상태로 남아 있습니다.
     )
 ) else (
     echo      - [안내] Antigravity 2.0 설치 폴더가 감지되지 않아 건너뜁니다.
