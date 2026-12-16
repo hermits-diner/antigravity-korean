@@ -94,6 +94,17 @@ if exist "%APP20_DIR%" (
         copy /y "%~dp0korean_dict.json" "%APP20_DIR%\korean_dict.json" >nul
         copy /y "%~dp0standalone_injector.js" "%APP20_DIR%\standalone_injector.js" >nul
         echo      - Antigravity 2.0 UI 패치 적용 완료 (!LANG_MODE_NAME!).
+        echo.
+        echo      앱이 업데이트되면 한글 패치가 풀립니다.
+        echo      로그인할 때와 1시간마다 확인해, 풀렸으면 앱이 꺼져 있을 때 자동으로 다시 패치할 수 있습니다.
+        set "AUTO_CHOICE=Y"
+        set /p "AUTO_CHOICE=     자동 재패치를 켤까요? (Y/N) [기본값: Y]: "
+        if /i "!AUTO_CHOICE!"=="N" (
+            powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0auto_repatch_setup.ps1" -Uninstall >nul 2>&1
+            echo      - 자동 재패치를 켜지 않았습니다. 업데이트 후에는 install.bat을 다시 실행해 주세요.
+        ) else (
+            powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0auto_repatch_setup.ps1" -Install
+        )
     ) else (
         echo      - [오류] app.asar 패치에 실패했습니다. 앱은 원래 상태로 남아 있습니다.
     )

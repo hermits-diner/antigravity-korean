@@ -21,6 +21,8 @@ echo      - 완료되었습니다.
 echo.
 
 echo [2/4] Antigravity 2.0 원본 파일을 복원합니다...
+rem 자동 재패치 작업을 먼저 해제해야 복원한 뒤 다시 패치되지 않습니다.
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0auto_repatch_setup.ps1" -Uninstall
 if exist "%APP20_DIR%\app.asar.original.bak" (
     copy /y "%APP20_DIR%\app.asar.original.bak" "%APP20_DIR%\app.asar" >nul
     del /f /q "%APP20_DIR%\korean_dict.json" >nul 2>&1

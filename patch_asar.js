@@ -94,9 +94,17 @@ function main() {
   const bakPath = path.join(resDir, 'app.asar.original.bak');
   const hookPath = path.join(__dirname, 'ko_hook.js');
   if (!fs.existsSync(asarPath)) fail('app.asar를 찾을 수 없습니다: ' + asarPath);
-  if (!fs.existsSync(hookPath)) fail('ko_hook.js를 찾을 수 없습니다: ' + hookPath);
 
   const current = fs.readFileSync(asarPath);
+
+  // --check: 패치 여부만 확인합니다. 패치됨 0, 패치 안 됨 3, 오류 1
+  if (process.argv.includes('--check')) {
+    const patched = isPatched(current);
+    console.log(patched ? '패치됨' : '패치 안 됨');
+    process.exit(patched ? 0 : 3);
+  }
+
+  if (!fs.existsSync(hookPath)) fail('ko_hook.js를 찾을 수 없습니다: ' + hookPath);
   let source;
   if (isPatched(current)) {
     if (!fs.existsSync(bakPath)) fail('패치된 asar인데 원본 백업이 없습니다. 앱을 다시 설치해 주세요.');
@@ -133,7 +141,15 @@ function main() {
   if (!isPatched(out)) fail('패치 결과 검증에 실패했습니다.');
   const tmp = asarPath + '.tmp';
   fs.writeFileSync(tmp, out);
-  fs.renameSync(tmp, asarPath);
+  try {
+    fs.renameSync(tmp, asarPath);
+  } catch (err) {
+    try { fs.unlinkSync(tmp); } catch (e) {}
+    if (err.code === 'EPERM' || err.code === 'EBUSY' || err.code === 'EACCES') {
+      fail('app.asar를 바꿀 수 없습니다. Antigravity가 켜져 있으면 끄고 다시 실행해 주세요.');
+    }
+    throw err;
+  }
   console.log('- 패치 완료: ' + mainPath + ' 앞에 한글 훅을 넣었습니다.');
 }
 
