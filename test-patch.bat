@@ -7,7 +7,8 @@ rem 되돌리려면 uninstall.bat을 실행합니다.
 
 set "APP_DIR=%LOCALAPPDATA%\Programs\Antigravity"
 set "RES_DIR=%APP_DIR%\resources"
-set "IDE_EXT=%LOCALAPPDATA%\Programs\Antigravity IDE\resources\app\extensions\antigravity"
+set "IDE_DIR=%LOCALAPPDATA%\Programs\Antigravity IDE"
+set "IDE_APP=%IDE_DIR%\resources\app"
 
 taskkill /f /im Antigravity.exe >nul 2>&1
 taskkill /f /im "Antigravity IDE.exe" >nul 2>&1
@@ -31,8 +32,17 @@ if exist "%RES_DIR%\app.asar" (
     start "" "%APP_DIR%\Antigravity.exe"
 )
 
-if exist "%IDE_EXT%" (
-    copy /y "%~dp0standalone_injector.js" "%IDE_EXT%\" >nul
-    echo [OK] Antigravity IDE 적용
+if exist "%IDE_APP%" (
+    if exist "%IDE_DIR%\Antigravity IDE.exe" (
+        set "ELECTRON_RUN_AS_NODE=1"
+        "%IDE_DIR%\Antigravity IDE.exe" "%~dp0patch_ide.js" "%IDE_APP%" korean
+        set "IDE_PATCH_RESULT=!errorlevel!"
+        set "ELECTRON_RUN_AS_NODE="
+        if "!IDE_PATCH_RESULT!"=="0" (
+            echo [OK] Antigravity IDE 적용
+        ) else (
+            echo [오류] Antigravity IDE 패치 실패
+        )
+    )
 )
 timeout /t 3 >nul

@@ -44,7 +44,7 @@ set "APP20_DIR=%LOCALAPPDATA%\Programs\Antigravity\resources"
 set "APP20_EXE=%LOCALAPPDATA%\Programs\Antigravity\Antigravity.exe"
 
 set "IDE_DIR=%LOCALAPPDATA%\Programs\Antigravity IDE"
-set "IDE_EXT_DIR=%IDE_DIR%\resources\app\extensions\antigravity"
+set "IDE_APP_DIR=%IDE_DIR%\resources\app"
 set "IDE_ARGV=%USERPROFILE%\.antigravity-ide\argv.json"
 set "IDE_EXE=%IDE_DIR%\Antigravity IDE.exe"
 
@@ -109,24 +109,19 @@ if exist "%APP20_DIR%" (
 echo.
 
 echo [3/5] Antigravity IDE 한국어 환경 및 AI 패널 패치를 적용합니다...
-if exist "%IDE_DIR%" (
-    if exist "%IDE_EXT_DIR%" (
-        if not exist "%IDE_EXT_DIR%\cascade-panel.html.bak" (
-            copy /y "%IDE_EXT_DIR%\cascade-panel.html" "%IDE_EXT_DIR%\cascade-panel.html.bak" >nul 2>&1
+if exist "%IDE_APP_DIR%" (
+    if exist "%IDE_EXE%" (
+        set "ELECTRON_RUN_AS_NODE=1"
+        "%IDE_EXE%" "%~dp0patch_ide.js" "%IDE_APP_DIR%" !LANG_MODE!
+        set "IDE_PATCH_RESULT=!errorlevel!"
+        set "ELECTRON_RUN_AS_NODE="
+        if "!IDE_PATCH_RESULT!"=="0" (
+            echo      - IDE AI 패널 및 워크벤치 한글화 패치 적용 완료 (!LANG_MODE_NAME!).
+        ) else (
+            echo      - [오류] Antigravity IDE 패치에 실패했습니다. IDE는 원래 상태로 남아 있습니다.
         )
-        if exist "%~dp0standalone_injector.js" (
-            copy /y "%~dp0standalone_injector.js" "%IDE_EXT_DIR%\standalone_injector.js" >nul 2>&1
-        )
-        (
-            echo ^<!doctype html^>
-            echo ^<html^>
-            echo   ^<body style="margin: 0"^>
-            echo     ^<div id="react-app" class="react-app-container"^>^</div^>
-            echo     ^<script src="./standalone_injector.js"^>^</script^>
-            echo   ^</body^>
-            echo ^</html^>
-        ) > "%IDE_EXT_DIR%\cascade-panel.html"
-        echo      - IDE 사이드바 AI 패널 한글화 스크립트 주입 완료.
+    ) else (
+        echo      - [안내] Antigravity IDE.exe를 찾을 수 없어 건너뜁니다.
     )
 
     if exist "%USERPROFILE%\.antigravity-ide" (
@@ -139,7 +134,6 @@ if exist "%IDE_DIR%" (
             echo      - IDE 한국어 언어 로캘 설정 완료.
         )
     )
-    echo      - Antigravity IDE 한글화 구성 완료.
 ) else (
     echo      - [안내] Antigravity IDE 설치 폴더가 감지되지 않아 건너뜁니다.
 )

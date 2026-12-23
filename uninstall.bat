@@ -10,6 +10,8 @@ echo.
 set "APP20_DIR=%LOCALAPPDATA%\Programs\Antigravity\resources"
 set "APP20_EXE=%LOCALAPPDATA%\Programs\Antigravity\Antigravity.exe"
 set "IDE_DIR=%LOCALAPPDATA%\Programs\Antigravity IDE"
+set "IDE_APP_DIR=%IDE_DIR%\resources\app"
+set "IDE_EXE=%IDE_DIR%\Antigravity IDE.exe"
 set "IDE_EXT_DIR=%IDE_DIR%\resources\app\extensions\antigravity"
 set "GEMINI_DIR=%USERPROFILE%\.gemini"
 set "RULE_FILE=%GEMINI_DIR%\GEMINI.md"
@@ -50,11 +52,19 @@ if exist "%APP20_DIR%\app.asar" (
 echo.
 
 echo [3/4] Antigravity IDE 패치 내용을 복원합니다...
+if exist "%IDE_APP_DIR%" (
+    if exist "%IDE_EXE%" (
+        set "ELECTRON_RUN_AS_NODE=1"
+        "%IDE_EXE%" "%~dp0patch_ide.js" "%IDE_APP_DIR%" --restore
+        set "ELECTRON_RUN_AS_NODE="
+    )
+)
+rem 구버전(cascade-panel.html) 백업 잔재가 남아 있으면 함께 정리합니다.
 if exist "%IDE_EXT_DIR%\cascade-panel.html.bak" (
     copy /y "%IDE_EXT_DIR%\cascade-panel.html.bak" "%IDE_EXT_DIR%\cascade-panel.html" >nul
     del /f /q "%IDE_EXT_DIR%\cascade-panel.html.bak" >nul 2>&1
     del /f /q "%IDE_EXT_DIR%\standalone_injector.js" >nul 2>&1
-    echo      - Antigravity IDE cascade-panel.html 원본 복원 완료.
+    echo      - 구버전 Antigravity IDE cascade-panel.html 원본 복원 완료.
 )
 echo.
 

@@ -1,10 +1,10 @@
-﻿# Antigravity 2.0 한글 패치 설치/제거 핵심 스크립트
+﻿# Antigravity 2.0 & Antigravity IDE 한글 패치 설치/제거 핵심 스크립트
 # 설치 프로그램(AntigravityKorean.iss)이 이 스크립트를 부릅니다.
 #
 #   설치: install_core.ps1 -Mode korean|bilingual [-AutoRepatch] [-Rules]
 #   제거: install_core.ps1 -Uninstall
 #
-# 종료 코드: 0 성공, 1 실패, 2 Antigravity 2.0이 설치되어 있지 않음
+# 종료 코드: 0 성공, 1 실패, 2 Antigravity 2.0 및 Antigravity IDE가 모두 설치되어 있지 않음
 param(
     [ValidateSet('korean', 'bilingual')][string]$Mode = 'korean',
     [switch]$AutoRepatch,
@@ -13,13 +13,17 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$Here     = Split-Path -Parent $MyInvocation.MyCommand.Path
-$AppDir   = Join-Path $env:LOCALAPPDATA 'Programs\Antigravity'
-$ResDir   = Join-Path $AppDir 'resources'
-$Exe      = Join-Path $AppDir 'Antigravity.exe'
-$LogFile  = Join-Path $Here 'install.log'
-$RuleFile = Join-Path $env:USERPROFILE '.gemini\GEMINI.md'
-$RuleMark = Join-Path $Here 'rules_installed.txt'
+$Here       = Split-Path -Parent $MyInvocation.MyCommand.Path
+$AppDir     = Join-Path $env:LOCALAPPDATA 'Programs\Antigravity'
+$ResDir     = Join-Path $AppDir 'resources'
+$Exe        = Join-Path $AppDir 'Antigravity.exe'
+$IdeDir     = Join-Path $env:LOCALAPPDATA 'Programs\Antigravity IDE'
+$IdeAppDir  = Join-Path $IdeDir 'resources\app'
+$IdeExe     = Join-Path $IdeDir 'Antigravity IDE.exe'
+$IdeArgv    = Join-Path $env:USERPROFILE '.antigravity-ide\argv.json'
+$LogFile    = Join-Path $Here 'install.log'
+$RuleFile   = Join-Path $env:USERPROFILE '.gemini\GEMINI.md'
+$RuleMark   = Join-Path $Here 'rules_installed.txt'
 
 function Write-Log($msg) {
     $line = '{0:yyyy-MM-dd HH:mm:ss} {1}' -f (Get-Date), $msg
@@ -27,14 +31,14 @@ function Write-Log($msg) {
     Write-Host $msg
 }
 
-function Invoke-Patcher([string[]]$PatcherArgs) {
-    # Antigravity.exe는 GUI 프로그램이라 Start-Process -Wait로 끝날 때까지 기다립니다.
+function Invoke-NodeScript([string]$NodeExe, [string]$ScriptName, [string[]]$ScriptArgs) {
+    # Electron GUI 실행 파일은 Start-Process -Wait로 끝날 때까지 기다립니다.
     $outFile = [IO.Path]::GetTempFileName()
     $errFile = [IO.Path]::GetTempFileName()
     $env:ELECTRON_RUN_AS_NODE = '1'
     try {
-        $argList = @('"{0}"' -f (Join-Path $Here 'patch_asar.js')) + ($PatcherArgs | ForEach-Object { '"{0}"' -f $_ })
-        $p = Start-Process -FilePath $Exe -ArgumentList $argList -Wait -PassThru -WindowStyle Hidden `
+        $argList = @('"{0}"' -f (Join-Path $Here $ScriptName)) + ($ScriptArgs | ForEach-Object { '"{0}"' -f $_ })
+        $p = Start-Process -FilePath $NodeExe -ArgumentList $argList -Wait -PassThru -WindowStyle Hidden `
              -RedirectStandardOutput $outFile -RedirectStandardError $errFile
         $out = (Get-Content $outFile -Raw -Encoding UTF8) + (Get-Content $errFile -Raw -Encoding UTF8)
         return @{ Code = $p.ExitCode; Output = "$out".Trim() }
@@ -45,17 +49,23 @@ function Invoke-Patcher([string[]]$PatcherArgs) {
 }
 
 function Stop-Antigravity {
-    $procs = Get-Process -Name 'Antigravity' -ErrorAction SilentlyContinue
-    if ($procs) {
-        Write-Log 'Antigravity를 종료합니다.'
-        $procs | Stop-Process -Force
-        Start-Sleep -Seconds 2
+    $stopped = $false
+    foreach ($procName in @('Antigravity', 'Antigravity IDE')) {
+        $procs = Get-Process -Name $procName -ErrorAction SilentlyContinue
+        if ($procs) {
+            Write-Log "$procName 프로세스를 종료합니다."
+            $procs | Stop-Process -Force
+            $stopped = $true
+        }
     }
+    if ($stopped) { Start-Sleep -Seconds 2 }
 }
 
 function Install-Patch {
-    if (-not (Test-Path $Exe) -or -not (Test-Path (Join-Path $ResDir 'app.asar'))) {
-        Write-Log 'Antigravity 2.0이 설치되어 있지 않습니다.'
+    $hasApp20 = (Test-Path $Exe) -and (Test-Path (Join-Path $ResDir 'app.asar'))
+    $hasIde   = (Test-Path $IdeExe) -and (Test-Path $IdeAppDir)
+    if (-not $hasApp20 -and -not $hasIde) {
+        Write-Log 'Antigravity 2.0과 Antigravity IDE가 모두 설치되어 있지 않습니다.'
         exit 2
     }
     Stop-Antigravity
@@ -64,15 +74,31 @@ function Install-Patch {
     $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
     [System.IO.File]::WriteAllText((Join-Path $Here 'korean_dict.json'), ('{"mode":"' + $Mode + '"}'), $utf8NoBom)
 
-    # 2. 설치된 app.asar에 한글 훅을 넣습니다.
-    $r = Invoke-Patcher @($ResDir)
-    if ($r.Code -ne 0) { Write-Log "app.asar 패치 실패: $($r.Output)"; exit 1 }
-    Write-Log ($r.Output -replace "`r?`n", ' / ')
+    # 2. Antigravity 2.0 패치
+    if ($hasApp20) {
+        $r = Invoke-NodeScript $Exe 'patch_asar.js' @($ResDir)
+        if ($r.Code -ne 0) { Write-Log "Antigravity 2.0 app.asar 패치 실패: $($r.Output)"; exit 1 }
+        Write-Log ($r.Output -replace "`r?`n", ' / ')
+        Copy-Item (Join-Path $Here 'standalone_injector.js') $ResDir -Force
+        Copy-Item (Join-Path $Here 'korean_dict.json') $ResDir -Force
+        Write-Log "Antigravity 2.0 번역 파일 복사 완료 (모드: $Mode)"
+    } else {
+        Write-Log 'Antigravity 2.0이 감지되지 않아 건너뜁니다.'
+    }
 
-    # 3. 번역 스크립트와 사전을 앱 폴더에 둡니다.
-    Copy-Item (Join-Path $Here 'standalone_injector.js') $ResDir -Force
-    Copy-Item (Join-Path $Here 'korean_dict.json') $ResDir -Force
-    Write-Log "번역 파일 복사 완료 (모드: $Mode)"
+    # 3. Antigravity IDE 패치 (AI 패널 + 워크벤치 + 로캘)
+    if ($hasIde) {
+        $rIde = Invoke-NodeScript $IdeExe 'patch_ide.js' @($IdeAppDir, $Mode)
+        if ($rIde.Code -ne 0) { Write-Log "Antigravity IDE 패치 실패: $($rIde.Output)"; exit 1 }
+        Write-Log ($rIde.Output -replace "`r?`n", ' / ')
+        $ideCfgDir = Split-Path -Parent $IdeArgv
+        if ((Test-Path $ideCfgDir) -and -not (Test-Path $IdeArgv)) {
+            [System.IO.File]::WriteAllText($IdeArgv, "{`r`n    `"locale`": `"ko`"`r`n}`r`n", $utf8NoBom)
+            Write-Log "Antigravity IDE 한국어 로캘 설정: $IdeArgv"
+        }
+    } else {
+        Write-Log 'Antigravity IDE가 감지되지 않아 건너뜁니다.'
+    }
 
     # 4. 자동 재패치
     $setup = Join-Path $Here 'auto_repatch_setup.ps1'
@@ -114,14 +140,24 @@ function Uninstall-Patch {
     $asar = Join-Path $ResDir 'app.asar'
     $bak  = Join-Path $ResDir 'app.asar.original.bak'
     if ((Test-Path $Exe) -and (Test-Path $asar)) {
-        $r = Invoke-Patcher @($ResDir, '--check')
+        $r = Invoke-NodeScript $Exe 'patch_asar.js' @($ResDir, '--check')
         if ($r.Code -eq 0 -and (Test-Path $bak)) {
             Copy-Item $bak $asar -Force
-            Write-Log '원본 app.asar 복원'
+            Write-Log 'Antigravity 2.0 원본 app.asar 복원'
         }
     }
     Remove-Item $bak -ErrorAction SilentlyContinue
     Remove-Item (Join-Path $ResDir 'standalone_injector.js'), (Join-Path $ResDir 'korean_dict.json') -ErrorAction SilentlyContinue
+
+    # Antigravity IDE 원본 복원
+    if ((Test-Path $IdeExe) -and (Test-Path $IdeAppDir) -and (Test-Path (Join-Path $Here 'patch_ide.js'))) {
+        $rIde = Invoke-NodeScript $IdeExe 'patch_ide.js' @($IdeAppDir, '--restore')
+        if ($rIde.Code -eq 0) {
+            Write-Log ($rIde.Output -replace "`r?`n", ' / ')
+        } else {
+            Write-Log "Antigravity IDE 복원 경고: $($rIde.Output)"
+        }
+    }
 
     # 이 설치 프로그램이 규칙을 설정했다면 되돌립니다.
     if (Test-Path $RuleMark) {

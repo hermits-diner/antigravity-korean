@@ -13,8 +13,8 @@ $ErrorActionPreference = 'Stop'
 $TaskName = 'Antigravity Korean Auto Repatch'
 $Src      = Split-Path -Parent $MyInvocation.MyCommand.Path
 $Dest     = Join-Path $env:LOCALAPPDATA 'Antigravity-Korean'
-$Files    = 'auto_repatch.ps1', 'auto_repatch.vbs', 'patch_asar.js', 'ko_hook.js',
-            'standalone_injector.js'
+$Files    = 'auto_repatch.ps1', 'auto_repatch.vbs', 'patch_asar.js', 'patch_ide.js', 'ko_hook.js',
+            'ko_ide_hook.js', 'standalone_injector.js'
 
 if ($Uninstall) {
     Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false -ErrorAction SilentlyContinue
