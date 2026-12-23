@@ -46,6 +46,18 @@
 
 ---
 
+## 📖 플랫폼별 사용설명서 (스크린샷 가이드)
+
+사용 중인 플랫폼에 맞는 상세 사용설명서를 확인하세요. 실제 실행 화면 캡처와 함께 설치·언어 전환·업데이트·복원 방법을 단계별로 안내합니다.
+
+| 플랫폼 | 사용설명서 | 설치 방식 |
+|---|---|---|
+| **Antigravity 2.0 데스크톱 앱** | [📘 데스크톱 앱 사용설명서](docs/GUIDE_DESKTOP.md) | 설치 프로그램(`.exe`) 또는 `install.bat` |
+| **Antigravity IDE (v2.10+)** | [📗 Antigravity IDE 사용설명서](docs/GUIDE_IDE.md) | 설치 프로그램(`.exe`) 또는 `install.bat` |
+| **Antigravity 웹앱 (Chrome / Edge)** | [📙 웹앱 확장 프로그램 사용설명서](docs/GUIDE_WEBAPP.md) | 확장 프로그램 ZIP 로드 (`chrome://extensions`) |
+
+---
+
 ## 🚀 빠른 시작 (일반 사용자)
 
 ### 1. 다운로드

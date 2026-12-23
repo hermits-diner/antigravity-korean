@@ -24,6 +24,7 @@ app.asar
 *.jpeg
 *.png
 !extension/icons/*.png
+!docs/**/*.png
 *.zip
 
 # Installer output

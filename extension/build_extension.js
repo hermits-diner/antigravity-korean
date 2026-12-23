@@ -59,21 +59,54 @@ function main() {
   }
   console.log('- manifest.json 및 아이콘 크기 검증 완료 (v' + manifest.version + ')');
 
-  // 3. 배포용 ZIP 패키징 (build_extension.js 제외)
+  // 3. 배포용 ZIP 패키징 (build_extension.js 제외, 웹앱 사용설명서 및 웹앱 캡처 포함)
   fs.mkdirSync(DIST_DIR, { recursive: true });
   const zipName = `Antigravity-Korean-Extension-${manifest.version}.zip`;
   const zipPath = path.join(DIST_DIR, zipName);
   if (fs.existsSync(zipPath)) fs.unlinkSync(zipPath);
 
-  const includeItems = ['manifest.json', 'standalone_injector.js', 'content_bridge.js', 'icons', 'popup']
-    .map((name) => path.join(EXT_DIR, name));
+  // 임시 스테이징 폴더에 확장 파일 + 웹앱 사용설명서(docs/GUIDE_WEBAPP.md 및 webapp-*.png)를 구성해 패키징
+  const stageDir = path.join(DIST_DIR, '_ext_stage');
+  if (fs.existsSync(stageDir)) fs.rmSync(stageDir, { recursive: true, force: true });
+  fs.mkdirSync(stageDir, { recursive: true });
+
+  const copyRecursive = (src, dst) => {
+    const st = fs.statSync(src);
+    if (st.isDirectory()) {
+      fs.mkdirSync(dst, { recursive: true });
+      for (const entry of fs.readdirSync(src)) {
+        copyRecursive(path.join(src, entry), path.join(dst, entry));
+      }
+    } else {
+      fs.mkdirSync(path.dirname(dst), { recursive: true });
+      fs.copyFileSync(src, dst);
+    }
+  };
+
+  for (const name of ['manifest.json', 'standalone_injector.js', 'content_bridge.js', 'icons', 'popup']) {
+    copyRecursive(path.join(EXT_DIR, name), path.join(stageDir, name));
+  }
+
+  // 웹앱 사용설명서와 관련 스크린샷 동봉
+  const webGuideSrc = path.join(ROOT_DIR, 'docs', 'GUIDE_WEBAPP.md');
+  if (fs.existsSync(webGuideSrc)) {
+    copyRecursive(webGuideSrc, path.join(stageDir, 'docs', 'GUIDE_WEBAPP.md'));
+    const imgDir = path.join(ROOT_DIR, 'docs', 'images');
+    if (fs.existsSync(imgDir)) {
+      for (const f of fs.readdirSync(imgDir)) {
+        if (f.startsWith('webapp-') && f.endsWith('.png')) {
+          copyRecursive(path.join(imgDir, f), path.join(stageDir, 'docs', 'images', f));
+        }
+      }
+    }
+  }
 
   const psCmd =
-    'Compress-Archive -Path @(' +
-    includeItems.map((p) => "'" + p.replace(/'/g, "''") + "'").join(',') +
-    ") -DestinationPath '" + zipPath.replace(/'/g, "''") + "' -CompressionLevel Optimal";
+    "Compress-Archive -Path '" + path.join(stageDir, '*').replace(/'/g, "''") +
+    "' -DestinationPath '" + zipPath.replace(/'/g, "''") + "' -CompressionLevel Optimal";
 
   execFileSync('powershell.exe', ['-NoProfile', '-Command', psCmd], { stdio: 'inherit' });
+  fs.rmSync(stageDir, { recursive: true, force: true });
   const stat = fs.statSync(zipPath);
   console.log('- 배포 ZIP 생성 완료: dist\\' + zipName + ' (' + stat.size + ' bytes)');
 }

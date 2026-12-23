@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Google Antigravity 한글 패치",
   "short_name": "Antigravity 한글",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "Google Antigravity 웹앱의 메뉴, 채팅, 설정 화면을 순수 한글 또는 한영 병기 모드로 실시간 번역합니다.",
   "icons": {
     "16": "icons/icon-16.png",
