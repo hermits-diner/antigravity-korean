@@ -1,0 +1,81 @@
+// Chrome / Edge 확장 프로그램 동기화 및 ZIP 빌드 도구
+//
+// 사용법: node extension/build_extension.js
+//
+// 하는 일:
+//   1. 루트의 standalone_injector.js를 extension/standalone_injector.js로 동기화합니다.
+//   2. manifest.json 및 아이콘 파일 존재·크기를 검증합니다.
+//   3. dist/Antigravity-Korean-Extension-<버전>.zip 배포 패키지를 생성합니다.
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const { execFileSync } = require('child_process');
+
+const EXT_DIR = __dirname;
+const ROOT_DIR = path.dirname(EXT_DIR);
+const DIST_DIR = path.join(ROOT_DIR, 'dist');
+
+function readPngSize(filePath) {
+  const buf = fs.readFileSync(filePath);
+  if (buf.length < 24 || buf.toString('ascii', 1, 4) !== 'PNG') {
+    throw new Error('올바른 PNG 파일이 아닙니다: ' + filePath);
+  }
+  return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+}
+
+function main() {
+  // 1. 단일 번역 소스(standalone_injector.js) 동기화
+  const srcInjector = path.join(ROOT_DIR, 'standalone_injector.js');
+  const dstInjector = path.join(EXT_DIR, 'standalone_injector.js');
+  if (!fs.existsSync(srcInjector)) {
+    throw new Error('루트 standalone_injector.js를 찾을 수 없습니다.');
+  }
+  fs.copyFileSync(srcInjector, dstInjector);
+  console.log('- standalone_injector.js 동기화 완료');
+
+  // 2. manifest.json 및 아이콘·스크립트 존재 여부 검증
+  const manifestPath = path.join(EXT_DIR, 'manifest.json');
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
+  if (manifest.manifest_version !== 3) {
+    throw new Error('manifest_version은 반드시 3이어야 합니다.');
+  }
+
+  for (const [sizeStr, relPath] of Object.entries(manifest.icons || {})) {
+    const iconPath = path.join(EXT_DIR, relPath);
+    if (!fs.existsSync(iconPath)) throw new Error('아이콘 파일 누락: ' + relPath);
+    const { width, height } = readPngSize(iconPath);
+    const expected = Number(sizeStr);
+    if (width !== expected || height !== expected) {
+      throw new Error(`아이콘 크기 불일치 (${relPath}): ${width}x${height} !== ${expected}x${expected}`);
+    }
+  }
+
+  for (const cs of manifest.content_scripts || []) {
+    for (const jsFile of cs.js || []) {
+      if (!fs.existsSync(path.join(EXT_DIR, jsFile))) {
+        throw new Error('콘텐츠 스크립트 파일 누락: ' + jsFile);
+      }
+    }
+  }
+  console.log('- manifest.json 및 아이콘 크기 검증 완료 (v' + manifest.version + ')');
+
+  // 3. 배포용 ZIP 패키징 (build_extension.js 제외)
+  fs.mkdirSync(DIST_DIR, { recursive: true });
+  const zipName = `Antigravity-Korean-Extension-${manifest.version}.zip`;
+  const zipPath = path.join(DIST_DIR, zipName);
+  if (fs.existsSync(zipPath)) fs.unlinkSync(zipPath);
+
+  const includeItems = ['manifest.json', 'standalone_injector.js', 'content_bridge.js', 'icons', 'popup']
+    .map((name) => path.join(EXT_DIR, name));
+
+  const psCmd =
+    'Compress-Archive -Path @(' +
+    includeItems.map((p) => "'" + p.replace(/'/g, "''") + "'").join(',') +
+    ") -DestinationPath '" + zipPath.replace(/'/g, "''") + "' -CompressionLevel Optimal";
+
+  execFileSync('powershell.exe', ['-NoProfile', '-Command', psCmd], { stdio: 'inherit' });
+  const stat = fs.statSync(zipPath);
+  console.log('- 배포 ZIP 생성 완료: dist\\' + zipName + ' (' + stat.size + ' bytes)');
+}
+
+main();

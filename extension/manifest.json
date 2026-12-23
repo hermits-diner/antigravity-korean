@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Google Antigravity 한글 패치",
+  "short_name": "Antigravity 한글",
+  "version": "2.2.0",
+  "description": "Google Antigravity 웹앱의 메뉴, 채팅, 설정 화면을 순수 한글 또는 한영 병기 모드로 실시간 번역합니다.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Antigravity 한글 패치",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://antigravity.google.com/*",
+        "https://*.antigravity.google.com/*",
+        "https://antigravity.google/*",
+        "https://*.antigravity.google/*"
+      ],
+      "js": [
+        "standalone_injector.js",
+        "content_bridge.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}

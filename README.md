@@ -1,5 +1,5 @@
 # Google Antigravity 에코시스템 통합 한글 패치 🇰🇷
-> **Google Antigravity 2.0(데스크톱 앱)** 및 **Antigravity IDE(VS Code 기반)**를 모두 지원하는 비침습적 오픈소스 한글 패치 프로젝트입니다.
+> **Google Antigravity 2.0(데스크톱 앱)**, **Antigravity IDE(VS Code 기반)** 및 **Antigravity 웹앱(Chrome/Edge 확장 프로그램)**을 모두 지원하는 비침습적 오픈소스 한글 패치 프로젝트입니다.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6.svg)](https://github.com/hermits-diner)
@@ -60,6 +60,16 @@
    - **AI 에이전트 한국어 규칙**: 에이전트가 항상 한국어로 답하게 합니다. 기존 `~/.gemini/GEMINI.md`를 백업한 뒤 덮어쓰므로 기본으로 꺼져 있습니다.
 3. **설치**를 누릅니다. 켜져 있는 Antigravity는 자동으로 종료되니, 작업 중인 내용은 먼저 저장해 주세요.
 4. 설치가 끝나면 Antigravity를 실행합니다.
+
+<details>
+<summary>웹앱용 Chrome / Edge 확장 프로그램으로 설치하기</summary>
+
+1. 릴리스 페이지에서 `Antigravity-Korean-Extension-버전.zip`을 내려받아 압축을 풉니다. (또는 저장소의 `extension/` 폴더를 그대로 사용합니다.)
+2. Chrome(`chrome://extensions`) 또는 Edge(`edge://extensions`)를 열고 우측 상단의 **개발자 모드**를 켭니다.
+3. **압축해제된 확장 프로그램을 로드합니다**를 눌러 압축을 푼 폴더(또는 `extension/` 폴더)를 선택합니다.
+4. `https://antigravity.google.com/remote`에 접속하면 자동으로 한글화되며, 브라우저 툴바 아이콘 팝업·화면 우측 하단 위젯·`Ctrl + Shift + L` 단축키로 모드를 전환할 수 있습니다.
+
+</details>
 
 <details>
 <summary>배치 파일로 설치하기 (고급 사용자)</summary>
@@ -131,6 +141,7 @@
 | `auto_repatch_setup.ps1` | 자동 재패치 작업을 작업 스케줄러에 등록(`-Install`)하거나 해제(`-Uninstall`)합니다. |
 | `add_translations.js` | 번역 목록 JSON을 `standalone_injector.js`의 사전과 동적 패턴에 추가합니다. |
 | `installer/` | 설치 프로그램입니다. `AntigravityKorean.iss`가 설치 화면을, `install_core.ps1`이 실제 설치·제거를 맡습니다. `build_installer.bat`을 실행하면 `dist\`에 설치 파일이 만들어집니다(Inno Setup 6 필요). |
+| `extension/` | Chrome/Edge(Manifest V3) 웹앱용 확장 프로그램입니다. `node extension/build_extension.js`를 실행하면 `standalone_injector.js`를 동기화하고 `dist\`에 배포용 ZIP을 생성합니다. |
 
 패처는 Node.js 대신 `ELECTRON_RUN_AS_NODE=1`을 설정하고 `Antigravity.exe`로 실행합니다. 번역 스크립트와 언어 모드 설정(`korean_dict.json`)은 asar 밖(`resources` 폴더)에서 읽으므로, 번역만 바꿀 때는 asar를 다시 만들 필요가 없습니다.
 

@@ -102,6 +102,12 @@ function main() {
   src = addPatterns(src, list.patterns);
   writeText(INJECTOR, src);
 
+  // 웹앱 확장 프로그램 디렉터리가 있으면 standalone_injector.js를 함께 동기화합니다.
+  const extInjector = path.join(ROOT, 'extension', 'standalone_injector.js');
+  if (fs.existsSync(path.dirname(extInjector))) {
+    fs.copyFileSync(INJECTOR, extInjector);
+  }
+
   console.log('추가 ' + added + '개, 변경 ' + changed + '개, 패턴 ' + ((list.patterns || []).length) + '개 처리');
 }
 

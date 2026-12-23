@@ -2,7 +2,7 @@
 ; 빌드: installer\build_installer.bat 실행 → dist\ 폴더에 설치 파일이 생깁니다.
 
 #define AppName "Antigravity 한글 패치"
-#define AppVersion "2.1.0"
+#define AppVersion "2.2.0"
 #define AppPublisher "hermits-diner"
 #define AppURL "https://github.com/hermits-diner/antigravity-korean"
 

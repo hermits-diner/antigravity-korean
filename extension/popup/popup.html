@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigravity 한글 패치</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="title-row">
+      <img src="../icons/icon-48.png" alt="Antigravity 한글 패치" class="badge-icon-img" width="32" height="32" />
+      <div>
+        <h1>Antigravity 한글 패치</h1>
+        <p class="subtitle">웹앱 실시간 한국어 번역</p>
+      </div>
+    </div>
+    <span id="version-tag" class="version">v2.2.0</span>
+  </header>
+
+  <main class="content">
+    <section class="section">
+      <h2 class="section-title">언어 모드</h2>
+      <div class="mode-list" role="radiogroup" aria-label="언어 모드 선택">
+        <button type="button" class="mode-btn" data-mode="korean" aria-checked="false">
+          <div class="mode-head">
+            <span class="mode-name">순수 한글 (Pure Korean)</span>
+            <span class="check-mark">✓</span>
+          </div>
+          <span class="mode-desc">모든 메뉴와 버튼을 깔끔한 한국어로 표시</span>
+        </button>
+
+        <button type="button" class="mode-btn" data-mode="bilingual" aria-checked="false">
+          <div class="mode-head">
+            <span class="mode-name">한영 병기 (Bilingual)</span>
+            <span class="check-mark">✓</span>
+          </div>
+          <span class="mode-desc">한국어 (English) 형식으로 영문 명칭 함께 표시</span>
+        </button>
+
+        <button type="button" class="mode-btn" data-mode="off" aria-checked="false">
+          <div class="mode-head">
+            <span class="mode-name">영문 원본 (English)</span>
+            <span class="check-mark">✓</span>
+          </div>
+          <span class="mode-desc">번역을 끄고 원래 영문 화면 표시</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section toggle-row">
+      <div>
+        <div class="toggle-title">화면 우측 하단 언어 위젯</div>
+        <div class="toggle-desc">숨겨도 Ctrl+Shift+L 단축키로 전환 가능</div>
+      </div>
+      <label class="switch" aria-label="언어 위젯 표시 전환">
+        <input id="widget-toggle" type="checkbox" checked />
+        <span class="slider"></span>
+      </label>
+    </section>
+
+    <div id="status-msg" class="status-msg" role="status" aria-live="polite"></div>
+  </main>
+
+  <footer class="footer">
+    <a id="open-webapp" href="https://antigravity.google.com/remote" target="_blank" rel="noopener noreferrer">Antigravity 웹앱 열기 ↗</a>
+    <span class="shortcut">단축키: Ctrl+Shift+L</span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
