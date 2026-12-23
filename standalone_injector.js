@@ -41,8 +41,8 @@
     "File": "파일",
     "파일 (File)": "파일",
     "파일": "파일",
-    "Edit": "수정",
-    "수정 (Edit)": "수정",
+    "Edit": "편집",
+    "수정 (Edit)": "편집",
     "편집": "편집",
     "편집 (Edit)": "편집",
     "View": "보기",
@@ -313,7 +313,7 @@
     "Editor Settings": "에디터 설정",
     "에디터 설정 (Editor Settings)": "에디터 설정",
     "Configure editor-specific behaviors and shortcuts.": "에디터 관련 동작 및 단축키를 설정합니다.",
-    "Show \"Edit\" and \"Chat\" buttons when selecting text in the editor.": "에디터에서 텍스트를 선택할 때 '수정' 및 '대화' 버튼을 표시합니다.",
+    "Show \"Edit\" and \"Chat\" buttons when selecting text in the editor.": "에디터에서 텍스트를 선택할 때 '편집' 및 '대화' 버튼을 표시합니다.",
     "To modify editor settings, open Settings within the editor window.": "에디터 설정을 수정하려면 에디터 창 내에서 설정을 여세요.",
     "Open Editor Settings": "에디터 설정 열기",
     "에디터 설정 열기 (Open Editor Settings)": "에디터 설정 열기",
@@ -915,7 +915,7 @@
   const BILINGUAL_EXACT = {
     "File": "파일 (File)",
     "파일": "파일 (File)",
-    "Edit": "수정 (Edit)",
+    "Edit": "편집 (Edit)",
     "편집": "편집 (Edit)",
     "View": "보기 (View)",
     "보기": "보기 (View)",
@@ -1102,7 +1102,7 @@
     "Layout Controls": "레이아웃 제어 (Layout Controls)",
     "Editor Settings": "에디터 설정 (Editor Settings)",
     "Configure editor-specific behaviors and shortcuts.": "에디터 관련 동작 및 단축키를 설정합니다.",
-    "Show \"Edit\" and \"Chat\" buttons when selecting text in the editor.": "에디터에서 텍스트를 선택할 때 '수정' 및 '대화' 버튼을 표시합니다.",
+    "Show \"Edit\" and \"Chat\" buttons when selecting text in the editor.": "에디터에서 텍스트를 선택할 때 '편집' 및 '대화' 버튼을 표시합니다.",
     "To modify editor settings, open Settings within the editor window.": "에디터 설정을 수정하려면 에디터 창 내에서 설정을 여세요.",
     "Open Editor Settings": "에디터 설정 열기 (Open Editor Settings)",
     "Tab": "탭 (Tab)",
@@ -1552,7 +1552,7 @@
     "Clear history, cookies and site data from the built-in browser, or manage cookies for each site.": "내장 브라우저의 방문 기록, 쿠키, 사이트 데이터를 지우거나 사이트별 쿠키를 관리합니다."
 };
   const EXACT = isBilingual ? BILINGUAL_EXACT : KOREAN_EXACT;
-  const PLACEHOLDERS = {
+  const PLACEHOLDERS = isBilingual ? {
     "Ask a question, describe a task, or use / for commands": "질문하거나 작업을 설명하세요 (명령어: /)",
     "Ask a question, describe a task, or use / for commands...": "질문하거나 작업을 설명하세요 (명령어: /)...",
     "Search...": "검색 (Search)...",
@@ -1564,7 +1564,22 @@
     "Ask anything, @ to mention, / for commands": "무엇이든 물어보세요 (@: 멘션, /: 명령어)",
     "Ask anything, @ to mention, / for actions...": "무엇이든 물어보세요 (@: 멘션, /: 명령어)...",
     "Ask anything, @ to mention, / for commands...": "무엇이든 물어보세요 (@: 멘션, /: 명령어)..."
-};
+  } : {
+    "Ask a question, describe a task, or use / for commands": "질문하거나 작업을 설명하세요 (명령어: /)",
+    "Ask a question, describe a task, or use / for commands...": "질문하거나 작업을 설명하세요 (명령어: /)...",
+    "Search...": "검색...",
+    "Search": "검색",
+    "Filter...": "필터...",
+    "Type a message...": "메시지를 입력하세요...",
+    "Add a custom rule...": "사용자 지정 규칙 추가...",
+    "Ask anything, @ to mention, / for actions": "무엇이든 물어보세요 (@: 멘션, /: 명령어)",
+    "Ask anything, @ to mention, / for commands": "무엇이든 물어보세요 (@: 멘션, /: 명령어)",
+    "Ask anything, @ to mention, / for actions...": "무엇이든 물어보세요 (@: 멘션, /: 명령어)...",
+    "Ask anything, @ to mention, / for commands...": "무엇이든 물어보세요 (@: 멘션, /: 명령어)..."
+  };
+
+  // 속성 번역 대상만 선택해 전체 DOM 순회 비용을 줄입니다.
+  const ATTR_SELECTOR = '[placeholder],[title],[aria-label],[data-tooltip]';
 
   const translatedValues = new Set(Object.values(EXACT));
   translatedValues.add('일반설정 (General)');
@@ -1748,12 +1763,12 @@
       return;
     }
 
-    // delete-project-button 특수 처리
+    // delete-project-button 특수 처리 (React DOM 트리 보존을 위해 텍스트 노드만 치환)
     if (node.parentElement && node.parentElement.closest('[data-testid="delete-project-button"]')) {
-      const btn = node.parentElement.closest('[data-testid="delete-project-button"]');
       const btnText = isBilingual ? '프로젝트 삭제 (Delete Project)' : '프로젝트 삭제';
-      if (btn && btn.innerText.trim() !== btnText) {
-        btn.innerText = btnText;
+      if (trimmed !== btnText && /^(Delete(\s+Project)?|프로젝트 삭제(\s*\(Delete Project\))?)$/i.test(trimmed)) {
+        node.nodeValue = val.replace(trimmed, btnText);
+        processedNodes.set(node, node.nodeValue);
         return;
       }
     }
@@ -1833,11 +1848,15 @@
 
   function walk(root) {
     if (!root) return;
+    if (root.nodeType === 3) {
+      if (!shouldIgnore(root.parentElement)) translateNode(root);
+      return;
+    }
     if (root.nodeType === 1 && shouldIgnore(root)) return;
 
     if (root.nodeType === 1) {
       translateAttributes(root);
-      const elements = root.querySelectorAll('*');
+      const elements = root.querySelectorAll(ATTR_SELECTOR);
       for (let i = 0; i < elements.length; i++) {
         translateAttributes(elements[i]);
       }
@@ -1855,6 +1874,11 @@
               text === 'general' ||
               text === '일반설정' ||
               text === '일반'
+            ) return NodeFilter.FILTER_ACCEPT;
+            if (
+              node.parentElement &&
+              node.parentElement.closest &&
+              node.parentElement.closest('[data-testid="delete-project-button"]')
             ) return NodeFilter.FILTER_ACCEPT;
             if (translatedValues.has(text)) return NodeFilter.FILTER_REJECT;
             if (EXACT[text]) return NodeFilter.FILTER_ACCEPT;
@@ -1913,32 +1937,8 @@
     }, 1800);
   }
 
-  function setupLanguageSwitcher() {
+  function renderLanguageWidget() {
     if (!document.body || document.getElementById('antigravity-lang-switcher')) return;
-
-    // 단축키 등록: Ctrl + Shift + L
-    if (!window.__antigravity_shortcut_registered) {
-      window.__antigravity_shortcut_registered = true;
-      window.addEventListener('keydown', (e) => {
-        if (e.ctrlKey && e.shiftKey && (e.key === 'L' || e.key === 'l' || e.code === 'KeyL')) {
-          e.preventDefault();
-          let nextMode = MODES.BILINGUAL;
-          if (currentMode === MODES.BILINGUAL) nextMode = MODES.KOREAN;
-          else if (currentMode === MODES.KOREAN) nextMode = MODES.OFF;
-          else if (currentMode === MODES.OFF) nextMode = MODES.BILINGUAL;
-
-          showToast('언어 모드 변경: ' + getModeLabel(nextMode));
-          setTimeout(() => {
-            window.__antigravity_set_lang_mode(nextMode);
-          }, 350);
-        }
-      });
-    }
-
-    // 사용자가 위젯 숨김을 선택했는지 확인
-    if (localStorage.getItem('antigravity_hide_lang_widget') === 'true') {
-      return;
-    }
 
     const container = document.createElement('div');
     container.id = 'antigravity-lang-switcher';
@@ -2057,14 +2057,12 @@
       text-align: center;
       transition: background 0.15s;
     `);
-    hideItem.innerText = '위젯 숨기기 (Ctrl+Shift+L로 계속 사용)';
+    hideItem.innerText = '위젯 숨기기 (Alt→언어 메뉴에서 복구)';
     hideItem.onmouseenter = () => { hideItem.style.background = 'rgba(255, 255, 255, 0.08)'; };
     hideItem.onmouseleave = () => { hideItem.style.background = 'transparent'; };
     hideItem.onclick = (e) => {
       e.stopPropagation();
-      localStorage.setItem('antigravity_hide_lang_widget', 'true');
-      container.remove();
-      showToast('언어 위젯이 숨겨졌습니다. 단축키(Ctrl+Shift+L)는 계속 작동합니다.');
+      window.__antigravity_toggle_lang_widget(false);
     };
     menu.appendChild(hideItem);
 
@@ -2073,13 +2071,63 @@
       menu.style.display = (menu.style.display === 'flex') ? 'none' : 'flex';
     };
 
-    document.addEventListener('click', () => {
-      menu.style.display = 'none';
-    });
+    if (!window.__antigravity_lang_doc_click_registered) {
+      window.__antigravity_lang_doc_click_registered = true;
+      document.addEventListener('click', () => {
+        const m = document.getElementById('antigravity-lang-menu');
+        if (m) m.style.display = 'none';
+      });
+    }
 
     container.appendChild(menu);
     container.appendChild(btn);
     document.body.appendChild(container);
+  }
+
+  // 상단 메뉴바(Alt → 언어) 등에서 숨긴 언어 위젯을 다시 표시하거나 숨길 수 있도록 전역 함수 제공
+  window.__antigravity_toggle_lang_widget = function (forceShow) {
+    const currentlyHidden = localStorage.getItem('antigravity_hide_lang_widget') === 'true';
+    const shouldShow = (typeof forceShow === 'boolean') ? forceShow : currentlyHidden;
+    if (shouldShow) {
+      localStorage.removeItem('antigravity_hide_lang_widget');
+      renderLanguageWidget();
+      showToast('언어 위젯을 표시합니다.');
+    } else {
+      localStorage.setItem('antigravity_hide_lang_widget', 'true');
+      const existing = document.getElementById('antigravity-lang-switcher');
+      if (existing) existing.remove();
+      showToast('언어 위젯을 숨겼습니다. Alt → 언어 메뉴에서 다시 표시할 수 있습니다.');
+    }
+  };
+
+  function setupLanguageSwitcher() {
+    if (!document.body) return;
+
+    // 단축키 등록: Ctrl + Shift + L
+    if (!window.__antigravity_shortcut_registered) {
+      window.__antigravity_shortcut_registered = true;
+      window.addEventListener('keydown', (e) => {
+        if (e.ctrlKey && e.shiftKey && (e.key === 'L' || e.key === 'l' || e.code === 'KeyL')) {
+          e.preventDefault();
+          let nextMode = MODES.BILINGUAL;
+          if (currentMode === MODES.BILINGUAL) nextMode = MODES.KOREAN;
+          else if (currentMode === MODES.KOREAN) nextMode = MODES.OFF;
+          else if (currentMode === MODES.OFF) nextMode = MODES.BILINGUAL;
+
+          showToast('언어 모드 변경: ' + getModeLabel(nextMode));
+          setTimeout(() => {
+            window.__antigravity_set_lang_mode(nextMode);
+          }, 350);
+        }
+      });
+    }
+
+    // 사용자가 위젯 숨김을 선택했는지 확인
+    if (localStorage.getItem('antigravity_hide_lang_widget') === 'true') {
+      return;
+    }
+
+    renderLanguageWidget();
   }
 
   function start() {
@@ -2097,13 +2145,80 @@
       clearInterval(window.__antigravity_i18n_interval);
     }
 
+    // 변경된 노드만 큐에 모아 100ms 디바운스 후 부분 순회하여 CPU 부담을 줄입니다.
+    const pendingRoots = new Set();
+    const pendingAttrs = new Set();
+    const pendingTexts = new Set();
     let timer = null;
-    const observer = new MutationObserver(() => {
-      if (timer) return;
-      timer = setTimeout(() => {
-        timer = null;
+
+    function flushMutations() {
+      timer = null;
+      if (!document.body) {
+        pendingRoots.clear();
+        pendingAttrs.clear();
+        pendingTexts.clear();
+        return;
+      }
+
+      if (pendingRoots.size > 50) {
+        pendingRoots.clear();
+        pendingAttrs.clear();
+        pendingTexts.clear();
         walk(document.body);
-      }, 100);
+        return;
+      }
+
+      const roots = Array.from(pendingRoots);
+      pendingRoots.clear();
+      const attrs = Array.from(pendingAttrs);
+      pendingAttrs.clear();
+      const texts = Array.from(pendingTexts);
+      pendingTexts.clear();
+
+      for (let i = 0; i < roots.length; i++) {
+        const node = roots[i];
+        if (!node || !node.isConnected) continue;
+        // 상위 노드가 이미 처리 대상에 포함되어 있으면 중복 순회를 건너뜁니다.
+        let covered = false;
+        for (let j = 0; j < roots.length; j++) {
+          if (i !== j && roots[j] && roots[j].isConnected && roots[j].contains && roots[j].contains(node)) {
+            covered = true;
+            break;
+          }
+        }
+        if (!covered) walk(node);
+      }
+
+      for (let i = 0; i < attrs.length; i++) {
+        const el = attrs[i];
+        if (el && el.isConnected) translateAttributes(el);
+      }
+
+      for (let i = 0; i < texts.length; i++) {
+        const tn = texts[i];
+        if (tn && tn.isConnected && !shouldIgnore(tn.parentElement)) translateNode(tn);
+      }
+    }
+
+    const observer = new MutationObserver((mutations) => {
+      for (let i = 0; i < mutations.length; i++) {
+        const m = mutations[i];
+        if (m.type === 'childList') {
+          for (let j = 0; j < m.addedNodes.length; j++) {
+            const added = m.addedNodes[j];
+            if (added.nodeType === 1) pendingRoots.add(added);
+            else if (added.nodeType === 3) pendingTexts.add(added);
+          }
+        } else if (m.type === 'characterData') {
+          pendingTexts.add(m.target);
+        } else if (m.type === 'attributes') {
+          pendingAttrs.add(m.target);
+        }
+      }
+
+      if (!timer && (pendingRoots.size || pendingAttrs.size || pendingTexts.size)) {
+        timer = setTimeout(flushMutations, 100);
+      }
     });
 
     observer.observe(document.body, {
@@ -2115,11 +2230,12 @@
     });
 
     window.__antigravity_i18n_observer = observer;
+    // 비동기 재렌더링 누락 방지를 위한 경량 안전망 폴링 (탭 비활성 시 생략)
     window.__antigravity_i18n_interval = setInterval(() => {
-      if (document.body) {
+      if (document.body && !document.hidden) {
         walk(document.body);
       }
-    }, 1500);
+    }, 3000);
 
     console.log('[Antigravity-i18n] Localization active and watching (Mode: ' + currentMode + ')');
   }

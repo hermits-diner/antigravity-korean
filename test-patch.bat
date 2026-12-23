@@ -23,7 +23,9 @@ if exist "%RES_DIR%\app.asar" (
         pause
         exit /b 1
     )
-    copy /y "%~dp0korean_dict.json" "%RES_DIR%\" >nul
+    if not exist "%RES_DIR%\korean_dict.json" (
+        > "%RES_DIR%\korean_dict.json" echo {"mode":"korean"}
+    )
     copy /y "%~dp0standalone_injector.js" "%RES_DIR%\" >nul
     echo [OK] Antigravity 2.0 적용
     start "" "%APP_DIR%\Antigravity.exe"

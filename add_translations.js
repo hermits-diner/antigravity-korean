@@ -13,9 +13,8 @@
 //   ]
 // }
 //
-// 하는 일: standalone_injector.js의 KOREAN_EXACT·BILINGUAL_EXACT·DYNAMIC_PATTERNS에 넣고,
-// korean_dict_pure.json·korean_dict_bilingual.json·korean_dict.json을 스크립트 사전과 똑같이 맞춥니다.
-// 이미 있는 영문 키는 새 번역으로 바꿉니다.
+// 하는 일: standalone_injector.js의 KOREAN_EXACT·BILINGUAL_EXACT·DYNAMIC_PATTERNS에
+// 번역 항목과 패턴을 반영합니다. 이미 있는 영문 키는 새 번역으로 바꿉니다.
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -102,19 +101,6 @@ function main() {
   src = writeMap(src, 'BILINGUAL_EXACT', B);
   src = addPatterns(src, list.patterns);
   writeText(INJECTOR, src);
-
-  // JSON 사전을 스크립트 사전과 똑같이 맞춥니다.
-  const sync = (file, exact) => {
-    const p = path.join(ROOT, file);
-    const d = JSON.parse(readText(p));
-    d.exact = exact;
-    writeText(p, JSON.stringify(d, null, 2) + '\n');
-    return d.mode;
-  };
-  sync('korean_dict_pure.json', K);
-  sync('korean_dict_bilingual.json', B);
-  const mode = JSON.parse(fs.readFileSync(path.join(ROOT, 'korean_dict.json'), 'utf-8')).mode;
-  sync('korean_dict.json', mode === 'bilingual' ? B : K);
 
   console.log('추가 ' + added + '개, 변경 ' + changed + '개, 패턴 ' + ((list.patterns || []).length) + '개 처리');
 }

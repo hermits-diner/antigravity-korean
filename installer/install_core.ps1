@@ -60,9 +60,9 @@ function Install-Patch {
     }
     Stop-Antigravity
 
-    # 1. 고른 언어 모드의 사전을 korean_dict.json으로 둡니다.
-    $dictName = if ($Mode -eq 'bilingual') { 'korean_dict_bilingual.json' } else { 'korean_dict_pure.json' }
-    Copy-Item (Join-Path $Here $dictName) (Join-Path $Here 'korean_dict.json') -Force
+    # 1. 고른 언어 모드 설정을 korean_dict.json으로 저장합니다 (BOM 없는 UTF-8).
+    $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+    [System.IO.File]::WriteAllText((Join-Path $Here 'korean_dict.json'), ('{"mode":"' + $Mode + '"}'), $utf8NoBom)
 
     # 2. 설치된 app.asar에 한글 훅을 넣습니다.
     $r = Invoke-Patcher @($ResDir)

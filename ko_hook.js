@@ -29,7 +29,7 @@
     const p = resourceFile('korean_dict.json');
     if (!p) return 'korean';
     try {
-      const d = JSON.parse(fs.readFileSync(p, 'utf-8'));
+      const d = JSON.parse(fs.readFileSync(p, 'utf-8').replace(/^\uFEFF/, ''));
       return d.mode === 'bilingual' ? 'bilingual' : 'korean';
     } catch (e) {
       return 'korean';
@@ -111,13 +111,21 @@
     return m;
   }
 
-  function sendMode(mode) {
+  function broadcastScript(expr) {
     const all = (electron.webContents && electron.webContents.getAllWebContents) ? electron.webContents.getAllWebContents() : [];
     for (const wc of all) {
       if (!wc.isDestroyed() && isAppScreen(wc)) {
-        wc.executeJavaScript('window.__antigravity_set_lang_mode && window.__antigravity_set_lang_mode(' + JSON.stringify(mode) + ')').catch(() => {});
+        wc.executeJavaScript(expr).catch(() => {});
       }
     }
+  }
+
+  function sendMode(mode) {
+    broadcastScript('window.__antigravity_set_lang_mode && window.__antigravity_set_lang_mode(' + JSON.stringify(mode) + ')');
+  }
+
+  function toggleWidget() {
+    broadcastScript('window.__antigravity_toggle_lang_widget && window.__antigravity_toggle_lang_widget()');
   }
 
   function languageMenu() {
@@ -126,7 +134,9 @@
       submenu: [
         { label: '순수 한글 (Pure Korean)', click: () => sendMode('korean') },
         { label: '한영 병기 (Bilingual)', click: () => sendMode('bilingual') },
-        { label: '영문 원본 (Original English)', click: () => sendMode('off') }
+        { label: '영문 원본 (Original English)', click: () => sendMode('off') },
+        { type: 'separator' },
+        { label: '언어 위젯 표시/숨기기 (Toggle Widget)', click: () => toggleWidget() }
       ]
     };
   }

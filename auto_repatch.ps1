@@ -4,7 +4,7 @@
 # 앱 업데이트로 패치가 풀렸고 앱이 꺼져 있으면 다시 패치합니다.
 # 앱이 켜져 있으면 app.asar가 잠겨 있으므로 건드리지 않고 다음 확인 때 처리합니다.
 #
-# 이 파일은 register_auto_repatch.bat이 %LOCALAPPDATA%\Antigravity-Korean에 복사해 씁니다.
+# 이 파일은 auto_repatch_setup.ps1이 %LOCALAPPDATA%\Antigravity-Korean에 복사해 씁니다.
 
 $ErrorActionPreference = 'Stop'
 $Here    = Split-Path -Parent $MyInvocation.MyCommand.Path

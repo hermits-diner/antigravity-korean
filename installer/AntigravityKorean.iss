@@ -44,8 +44,6 @@ Name: "rules"; Description: "AI 에이전트가 항상 한국어로 답하도록
 Source: "..\patch_asar.js"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\ko_hook.js"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\standalone_injector.js"; DestDir: "{app}"; Flags: ignoreversion
-Source: "..\korean_dict_pure.json"; DestDir: "{app}"; Flags: ignoreversion
-Source: "..\korean_dict_bilingual.json"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\auto_repatch.ps1"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\auto_repatch.vbs"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\auto_repatch_setup.ps1"; DestDir: "{app}"; Flags: ignoreversion

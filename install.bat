@@ -51,16 +51,11 @@ set "IDE_EXE=%IDE_DIR%\Antigravity IDE.exe"
 set "GEMINI_DIR=%USERPROFILE%\.gemini"
 set "RULE_FILE=%GEMINI_DIR%\GEMINI.md"
 
+set "LANG_MODE=korean"
 set "LANG_MODE_NAME=순수 한글 모드"
 if "!MODE_CHOICE!"=="2" (
+    set "LANG_MODE=bilingual"
     set "LANG_MODE_NAME=한영 병기 모드 (Bilingual)"
-    if exist "%~dp0korean_dict_bilingual.json" (
-        copy /y "%~dp0korean_dict_bilingual.json" "%~dp0korean_dict.json" >nul
-    )
-) else (
-    if exist "%~dp0korean_dict_pure.json" (
-        copy /y "%~dp0korean_dict_pure.json" "%~dp0korean_dict.json" >nul
-    )
 )
 echo.
 echo [*] 선택된 모드: !LANG_MODE_NAME!
@@ -91,7 +86,7 @@ if exist "%APP20_DIR%" (
     set "PATCH_RESULT=!errorlevel!"
     set "ELECTRON_RUN_AS_NODE="
     if "!PATCH_RESULT!"=="0" (
-        copy /y "%~dp0korean_dict.json" "%APP20_DIR%\korean_dict.json" >nul
+        > "%APP20_DIR%\korean_dict.json" echo {"mode":"!LANG_MODE!"}
         copy /y "%~dp0standalone_injector.js" "%APP20_DIR%\standalone_injector.js" >nul
         echo      - Antigravity 2.0 UI 패치 적용 완료 (!LANG_MODE_NAME!).
         echo.
@@ -103,7 +98,7 @@ if exist "%APP20_DIR%" (
             powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0auto_repatch_setup.ps1" -Uninstall >nul 2>&1
             echo      - 자동 재패치를 켜지 않았습니다. 업데이트 후에는 install.bat을 다시 실행해 주세요.
         ) else (
-            powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0auto_repatch_setup.ps1" -Install
+            powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0auto_repatch_setup.ps1" -Install -Mode !LANG_MODE!
         )
     ) else (
         echo      - [오류] app.asar 패치에 실패했습니다. 앱은 원래 상태로 남아 있습니다.

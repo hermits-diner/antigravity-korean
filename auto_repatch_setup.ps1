@@ -1,15 +1,20 @@
 ﻿# 업데이트 후 자동 재패치 작업 등록/해제
-#   등록: powershell -ExecutionPolicy Bypass -File auto_repatch_setup.ps1 -Install
+#   등록: powershell -ExecutionPolicy Bypass -File auto_repatch_setup.ps1 -Install [-Mode korean|bilingual]
 #   해제: powershell -ExecutionPolicy Bypass -File auto_repatch_setup.ps1 -Uninstall
 #   -KeepFiles: 해제할 때 파일은 남깁니다. (설치 프로그램이 직접 지울 때)
-param([switch]$Install, [switch]$Uninstall, [switch]$KeepFiles)
+param(
+    [switch]$Install,
+    [switch]$Uninstall,
+    [switch]$KeepFiles,
+    [ValidateSet('', 'korean', 'bilingual')][string]$Mode = ''
+)
 
 $ErrorActionPreference = 'Stop'
 $TaskName = 'Antigravity Korean Auto Repatch'
 $Src      = Split-Path -Parent $MyInvocation.MyCommand.Path
 $Dest     = Join-Path $env:LOCALAPPDATA 'Antigravity-Korean'
 $Files    = 'auto_repatch.ps1', 'auto_repatch.vbs', 'patch_asar.js', 'ko_hook.js',
-            'standalone_injector.js', 'korean_dict.json'
+            'standalone_injector.js'
 
 if ($Uninstall) {
     Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false -ErrorAction SilentlyContinue
@@ -27,6 +32,15 @@ New-Item -ItemType Directory -Force -Path $Dest | Out-Null
 # 설치 프로그램처럼 이미 고정 위치에서 실행 중이면 복사하지 않습니다.
 if ((Resolve-Path $Src).Path.TrimEnd('\') -ne (Resolve-Path $Dest).Path.TrimEnd('\')) {
     foreach ($f in $Files) { Copy-Item (Join-Path $Src $f) $Dest -Force }
+}
+# 언어 모드 설정 파일 저장 (BOM 없는 UTF-8)
+$modeFile = Join-Path $Dest 'korean_dict.json'
+if ($Mode) {
+    $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+    [System.IO.File]::WriteAllText($modeFile, ('{"mode":"' + $Mode + '"}'), $utf8NoBom)
+} elseif (-not (Test-Path $modeFile)) {
+    $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+    [System.IO.File]::WriteAllText($modeFile, '{"mode":"korean"}', $utf8NoBom)
 }
 
 $action = New-ScheduledTaskAction -Execute 'wscript.exe' -Argument ('"{0}"' -f (Join-Path $Dest 'auto_repatch.vbs'))
