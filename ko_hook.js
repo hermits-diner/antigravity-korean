@@ -101,6 +101,8 @@
     'Docs': '문서', 'Undo': '실행 취소', 'Redo': '다시 실행', 'Cut': '잘라내기',
     'Copy': '복사', 'Paste': '붙여넣기', 'Delete': '삭제', 'Select All': '모두 선택',
     'Quit': '종료', 'Exit': '종료', 'Settings': '설정', 'Settings...': '설정...',
+    'Preferences': '환경설정', 'Preferences...': '환경설정...',
+    'Keyboard Shortcut': '단축키', 'Keyboard Shortcuts': '단축키', 'Keyboard Shortcuts...': '단축키...',
     'Connect to WSL': 'WSL에 연결', 'Reopen Locally': '로컬에서 다시 열기'
   };
 

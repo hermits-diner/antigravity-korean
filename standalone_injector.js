@@ -574,9 +574,9 @@
     "Light": "라이트 모드",
     "라이트 모드 (Light)": "라이트 모드",
     "라이트 모드": "라이트 모드",
-    "System": "시스템 설정 따름",
-    "시스템 설정 따름 (System)": "시스템 설정 따름",
-    "시스템 설정 따름": "시스템 설정 따름",
+    "System": "시스템",
+    "시스템 (System)": "시스템",
+    "시스템": "시스템",
     "Model & Usage": "모델 및 한도",
     "모델 및 한도 (Model & Usage)": "모델 및 한도",
     "Models & Usage": "모델 및 한도",
@@ -910,7 +910,92 @@
     "Advanced": "고급",
     "Build With Google plugins": "Build With Google 플러그인",
     "Browsing data": "인터넷 사용 기록 데이터",
-    "Clear history, cookies and site data from the built-in browser, or manage cookies for each site.": "내장 브라우저의 방문 기록, 쿠키, 사이트 데이터를 지우거나 사이트별 쿠키를 관리합니다."
+    "Clear history, cookies and site data from the built-in browser, or manage cookies for each site.": "내장 브라우저의 방문 기록, 쿠키, 사이트 데이터를 지우거나 사이트별 쿠키를 관리합니다.",
+    "Keyboard Shortcut": "단축키",
+    "Keyboard Shortcuts": "단축키",
+    "Keyboard Shortcuts...": "단축키...",
+    "Keyboard shortcut": "단축키",
+    "Shortcut": "단축키",
+    "Environments": "실행 환경",
+    "Preferences": "환경설정",
+    "Preferences...": "환경설정...",
+    "Preference": "환경설정",
+    "AGENT": "에이전트",
+    "Agent": "에이전트",
+    "AGENTS": "에이전트",
+    "Agents": "에이전트",
+    "Configure your interface layout, chat input, application behavior, and workspace defaults.": "화면 구성, 채팅 입력, 앱 동작 및 워크스페이스 기본값을 설정합니다.",
+    "Automatic check for updates": "업데이트 자동 확인",
+    "Main Agent": "메인 에이전트",
+    "Main agent": "메인 에이전트",
+    "Dismiss": "닫기",
+    "Dismiss all": "모두 닫기",
+    "Dismiss All": "모두 닫기",
+    "Introducing Gemini Helium": "Gemini Helium 소개",
+    "The next evolution of Gemini models for efficient, fast tasks.": "효율적이고 빠른 작업을 위한 차세대 Gemini 모델입니다.",
+    "What should we build today?": "오늘은 무엇을 만들어 볼까요?",
+    "Hey, what should we build today?": "안녕하세요, 오늘은 무엇을 만들어 볼까요?",
+    "Hey there, what should we build today?": "안녕하세요, 오늘은 무엇을 만들어 볼까요?",
+    ", what should we build today?": "님, 오늘은 무엇을 만들어 볼까요?",
+    "What can I help you with today?": "오늘은 어떤 작업을 도와드릴까요?",
+    "What can I help with today?": "오늘은 어떤 작업을 도와드릴까요?",
+    "What would you like to build today?": "오늘은 무엇을 만들어 볼까요?",
+    "What are we building today?": "오늘은 무엇을 만들어 볼까요?",
+    "Configure voice mode and speech dictation preferences.": "음성 모드와 음성 받아쓰기를 설정합니다.",
+    "Configure model selection, orchestrator routing, and API keys.": "모델 선택, 오케스트레이터 라우팅 및 API 키를 설정합니다.",
+    "API Keys": "API 키",
+    "API Key": "API 키",
+    "Add your Google AI Studio key to use Gemini models at API pricing for chats on this computer.": "이 컴퓨터의 채팅에서 Gemini 모델을 API 요금으로 사용하려면 Google AI Studio 키를 추가하세요.",
+    "Manage your plan, model quota, and credits.": "플랜, 모델 할당량 및 크레딧을 관리합니다.",
+    "You are subscribed to the best Google AI plan.": "최상위 Google AI 플랜을 구독 중입니다.",
+    "Control what the agent can access and run without asking for approval.": "에이전트가 승인 요청 없이 접근하고 실행할 수 있는 항목을 제어합니다.",
+    "Cookies by Site": "사이트별 쿠키",
+    "Cookies by site": "사이트별 쿠키",
+    "Cookies the built-in browser stores for each site. Deleting a site's cookies usually signs you out of it. Other site data (local storage, IndexedDB, cache) is cleared only by Browsing data → Clear.": "내장 브라우저가 사이트별로 저장하는 쿠키입니다. 사이트의 쿠키를 삭제하면 보통 해당 사이트에서 로그아웃됩니다. 기타 사이트 데이터(로컬 스토리지, IndexedDB, 캐시)는 인터넷 사용 기록 데이터 → 지우기에서만 삭제됩니다.",
+    "Cookies the built-in browser stores for each site. Deleting a site's cookies usually signs you out of it. Other site data (local storage, IndexedDB, cache) is cleared only by": "내장 브라우저가 사이트별로 저장하는 쿠키입니다. 사이트의 쿠키를 삭제하면 보통 해당 사이트에서 로그아웃됩니다. 기타 사이트 데이터(로컬 스토리지, IndexedDB, 캐시)는 다음 경로에서만 삭제됩니다:",
+    "Browsing data → Clear": "인터넷 사용 기록 데이터 → 지우기",
+    "No sites have cookies in the built-in browser.": "내장 브라우저에 쿠키가 저장된 사이트가 없습니다.",
+    "Clear Browsing Data?": "인터넷 사용 기록 데이터를 지우시겠습니까?",
+    "Clear Browsing Data": "인터넷 사용 기록 데이터 지우기",
+    "Choose what to clear from the built-in browser. It can't be undone.": "내장 브라우저에서 삭제할 항목을 선택하세요. 이 작업은 되돌릴 수 없습니다.",
+    "Visited URLs and autocomplete suggestions.": "방문한 URL 및 자동 완성 추천 항목입니다.",
+    "Cookies and other site data": "쿠키 및 기타 사이트 데이터",
+    "Cookies, site storage and cache. Signs you out of all sites in the built-in browser and reloads its open tabs.": "쿠키, 사이트 저장소 및 캐시입니다. 내장 브라우저의 모든 사이트에서 로그아웃되며 열려 있는 탭이 새로고침됩니다.",
+    "Browser Actuation Permissions": "브라우저 조작 권한",
+    "Execute URLs": "URL 실행",
+    "Allow/deny agent browser actuation access to specific URLs.": "특정 URL에 대한 에이전트의 브라우저 조작 접근을 허용하거나 차단합니다.",
+    "Download files": "파일 다운로드",
+    "Download Files": "파일 다운로드",
+    "Allow/deny agent browser file downloads from specific sites.": "특정 사이트에서 에이전트가 브라우저로 파일을 다운로드하도록 허용하거나 차단합니다.",
+    "Add": "추가",
+    "Configure remote control, network secrets, environment variables, and runtime settings for your local and remote environments.": "로컬 및 원격 환경의 원격 제어, 네트워크 시크릿, 환경 변수 및 런타임 설정을 구성합니다.",
+    "Network secrets": "네트워크 시크릿",
+    "Network Secrets": "네트워크 시크릿",
+    "Never exposed inside your environment. Injected by the proxy only on requests to allowed hosts.": "실행 환경 내부에는 절대 노출되지 않으며, 허용된 호스트로의 요청에만 프록시가 주입합니다.",
+    "No global network secrets saved yet.": "저장된 전역 네트워크 시크릿이 아직 없습니다.",
+    "Environment variables": "환경 변수",
+    "Environment Variables": "환경 변수",
+    "Available directly inside your environment. Code running in the environment can read these values.": "실행 환경 내부에서 바로 사용할 수 있습니다. 환경에서 실행되는 코드가 이 값을 읽을 수 있습니다.",
+    "No global environment variables saved yet.": "저장된 전역 환경 변수가 아직 없습니다.",
+    "Add Network Secret": "네트워크 시크릿 추가",
+    "Never exposed inside your environment. The proxy injects this secret only on requests to allowed hosts.": "실행 환경 내부에는 절대 노출되지 않습니다. 프록시가 허용된 호스트로의 요청에만 이 시크릿을 주입합니다.",
+    "Paste a single KEY=VALUE line or fill fields below": "KEY=VALUE 한 줄을 붙여넣거나 아래 항목을 입력하세요",
+    "Name": "이름",
+    "Secret value": "시크릿 값",
+    "Allowed hosts": "허용된 호스트",
+    "At least one host is required (comma-separated). Leaving this empty does not allow all hosts.": "최소 1개 이상의 호스트가 필요합니다(쉼표로 구분). 비워 두어도 모든 호스트가 허용되지는 않습니다.",
+    "Auth format": "인증 형식",
+    "Placeholder env var": "플레이스홀더 환경 변수",
+    "Your environment gets a fake placeholder value under this name. The proxy swaps in the real secret only on requests to allowed hosts.": "실행 환경에는 이 이름으로 가짜 플레이스홀더 값이 전달됩니다. 프록시가 허용된 호스트로의 요청에만 실제 시크릿으로 바꿔 넣습니다.",
+    "Add Environment Variable": "환경 변수 추가",
+    "Code in the environment can read this value directly. Use Network Secrets for API keys instead.": "환경에서 실행되는 코드가 이 값을 직접 읽을 수 있습니다. API 키에는 대신 네트워크 시크릿을 사용하세요.",
+    "Key": "키",
+    "Value": "값",
+    "Save Variable": "변수 저장",
+    "Save Environment Variable": "환경 변수 저장",
+    "Save Secret": "시크릿 저장",
+    "Save Network Secret": "네트워크 시크릿 저장",
+    "Enter value (hidden after saving; multiline supported)": "값 입력 (저장 후 숨겨짐, 여러 줄 입력 가능)"
 };
   const BILINGUAL_EXACT = {
     "File": "파일 (File)",
@@ -1273,8 +1358,8 @@
     "다크 모드": "다크 모드 (Dark)",
     "Light": "라이트 모드 (Light)",
     "라이트 모드": "라이트 모드 (Light)",
-    "System": "시스템 설정 따름 (System)",
-    "시스템 설정 따름": "시스템 설정 따름 (System)",
+    "System": "시스템 (System)",
+    "시스템": "시스템 (System)",
     "Model & Usage": "모델 및 한도 (Model & Usage)",
     "Models & Usage": "모델 및 한도 (Models & Usage)",
     "Model and Usage": "모델 및 한도 (Model & Usage)",
@@ -1549,7 +1634,92 @@
     "Advanced": "고급 (Advanced)",
     "Build With Google plugins": "Build With Google 플러그인 (Build With Google plugins)",
     "Browsing data": "인터넷 사용 기록 데이터 (Browsing data)",
-    "Clear history, cookies and site data from the built-in browser, or manage cookies for each site.": "내장 브라우저의 방문 기록, 쿠키, 사이트 데이터를 지우거나 사이트별 쿠키를 관리합니다."
+    "Clear history, cookies and site data from the built-in browser, or manage cookies for each site.": "내장 브라우저의 방문 기록, 쿠키, 사이트 데이터를 지우거나 사이트별 쿠키를 관리합니다.",
+    "Keyboard Shortcut": "단축키 (Keyboard Shortcut)",
+    "Keyboard Shortcuts": "단축키 (Keyboard Shortcuts)",
+    "Keyboard Shortcuts...": "단축키... (Keyboard Shortcuts...)",
+    "Keyboard shortcut": "단축키 (Keyboard shortcut)",
+    "Shortcut": "단축키 (Shortcut)",
+    "Environments": "실행 환경 (Environments)",
+    "Preferences": "환경설정 (Preferences)",
+    "Preferences...": "환경설정... (Preferences...)",
+    "Preference": "환경설정 (Preference)",
+    "AGENT": "에이전트 (AGENT)",
+    "Agent": "에이전트 (Agent)",
+    "AGENTS": "에이전트 (AGENTS)",
+    "Agents": "에이전트 (Agents)",
+    "Configure your interface layout, chat input, application behavior, and workspace defaults.": "화면 구성, 채팅 입력, 앱 동작 및 워크스페이스 기본값을 설정합니다.",
+    "Automatic check for updates": "업데이트 자동 확인 (Automatic check for updates)",
+    "Main Agent": "메인 에이전트 (Main Agent)",
+    "Main agent": "메인 에이전트 (Main agent)",
+    "Dismiss": "닫기 (Dismiss)",
+    "Dismiss all": "모두 닫기 (Dismiss all)",
+    "Dismiss All": "모두 닫기 (Dismiss All)",
+    "Introducing Gemini Helium": "Gemini Helium 소개 (Introducing Gemini Helium)",
+    "The next evolution of Gemini models for efficient, fast tasks.": "효율적이고 빠른 작업을 위한 차세대 Gemini 모델입니다.",
+    "What should we build today?": "오늘은 무엇을 만들어 볼까요?",
+    "Hey, what should we build today?": "안녕하세요, 오늘은 무엇을 만들어 볼까요?",
+    "Hey there, what should we build today?": "안녕하세요, 오늘은 무엇을 만들어 볼까요?",
+    ", what should we build today?": "님, 오늘은 무엇을 만들어 볼까요?",
+    "What can I help you with today?": "오늘은 어떤 작업을 도와드릴까요?",
+    "What can I help with today?": "오늘은 어떤 작업을 도와드릴까요?",
+    "What would you like to build today?": "오늘은 무엇을 만들어 볼까요?",
+    "What are we building today?": "오늘은 무엇을 만들어 볼까요?",
+    "Configure voice mode and speech dictation preferences.": "음성 모드와 음성 받아쓰기를 설정합니다.",
+    "Configure model selection, orchestrator routing, and API keys.": "모델 선택, 오케스트레이터 라우팅 및 API 키를 설정합니다.",
+    "API Keys": "API 키 (API Keys)",
+    "API Key": "API 키 (API Key)",
+    "Add your Google AI Studio key to use Gemini models at API pricing for chats on this computer.": "이 컴퓨터의 채팅에서 Gemini 모델을 API 요금으로 사용하려면 Google AI Studio 키를 추가하세요.",
+    "Manage your plan, model quota, and credits.": "플랜, 모델 할당량 및 크레딧을 관리합니다.",
+    "You are subscribed to the best Google AI plan.": "최상위 Google AI 플랜을 구독 중입니다.",
+    "Control what the agent can access and run without asking for approval.": "에이전트가 승인 요청 없이 접근하고 실행할 수 있는 항목을 제어합니다.",
+    "Cookies by Site": "사이트별 쿠키 (Cookies by Site)",
+    "Cookies by site": "사이트별 쿠키 (Cookies by site)",
+    "Cookies the built-in browser stores for each site. Deleting a site's cookies usually signs you out of it. Other site data (local storage, IndexedDB, cache) is cleared only by Browsing data → Clear.": "내장 브라우저가 사이트별로 저장하는 쿠키입니다. 사이트의 쿠키를 삭제하면 보통 해당 사이트에서 로그아웃됩니다. 기타 사이트 데이터(로컬 스토리지, IndexedDB, 캐시)는 인터넷 사용 기록 데이터 → 지우기에서만 삭제됩니다.",
+    "Cookies the built-in browser stores for each site. Deleting a site's cookies usually signs you out of it. Other site data (local storage, IndexedDB, cache) is cleared only by": "내장 브라우저가 사이트별로 저장하는 쿠키입니다. 사이트의 쿠키를 삭제하면 보통 해당 사이트에서 로그아웃됩니다. 기타 사이트 데이터(로컬 스토리지, IndexedDB, 캐시)는 다음 경로에서만 삭제됩니다:",
+    "Browsing data → Clear": "인터넷 사용 기록 데이터 → 지우기 (Browsing data → Clear)",
+    "No sites have cookies in the built-in browser.": "내장 브라우저에 쿠키가 저장된 사이트가 없습니다.",
+    "Clear Browsing Data?": "인터넷 사용 기록 데이터를 지우시겠습니까?",
+    "Clear Browsing Data": "인터넷 사용 기록 데이터 지우기 (Clear Browsing Data)",
+    "Choose what to clear from the built-in browser. It can't be undone.": "내장 브라우저에서 삭제할 항목을 선택하세요. 이 작업은 되돌릴 수 없습니다.",
+    "Visited URLs and autocomplete suggestions.": "방문한 URL 및 자동 완성 추천 항목입니다.",
+    "Cookies and other site data": "쿠키 및 기타 사이트 데이터 (Cookies and other site data)",
+    "Cookies, site storage and cache. Signs you out of all sites in the built-in browser and reloads its open tabs.": "쿠키, 사이트 저장소 및 캐시입니다. 내장 브라우저의 모든 사이트에서 로그아웃되며 열려 있는 탭이 새로고침됩니다.",
+    "Browser Actuation Permissions": "브라우저 조작 권한 (Browser Actuation Permissions)",
+    "Execute URLs": "URL 실행 (Execute URLs)",
+    "Allow/deny agent browser actuation access to specific URLs.": "특정 URL에 대한 에이전트의 브라우저 조작 접근을 허용하거나 차단합니다.",
+    "Download files": "파일 다운로드 (Download files)",
+    "Download Files": "파일 다운로드 (Download Files)",
+    "Allow/deny agent browser file downloads from specific sites.": "특정 사이트에서 에이전트가 브라우저로 파일을 다운로드하도록 허용하거나 차단합니다.",
+    "Add": "추가 (Add)",
+    "Configure remote control, network secrets, environment variables, and runtime settings for your local and remote environments.": "로컬 및 원격 환경의 원격 제어, 네트워크 시크릿, 환경 변수 및 런타임 설정을 구성합니다.",
+    "Network secrets": "네트워크 시크릿 (Network secrets)",
+    "Network Secrets": "네트워크 시크릿 (Network Secrets)",
+    "Never exposed inside your environment. Injected by the proxy only on requests to allowed hosts.": "실행 환경 내부에는 절대 노출되지 않으며, 허용된 호스트로의 요청에만 프록시가 주입합니다.",
+    "No global network secrets saved yet.": "저장된 전역 네트워크 시크릿이 아직 없습니다.",
+    "Environment variables": "환경 변수 (Environment variables)",
+    "Environment Variables": "환경 변수 (Environment Variables)",
+    "Available directly inside your environment. Code running in the environment can read these values.": "실행 환경 내부에서 바로 사용할 수 있습니다. 환경에서 실행되는 코드가 이 값을 읽을 수 있습니다.",
+    "No global environment variables saved yet.": "저장된 전역 환경 변수가 아직 없습니다.",
+    "Add Network Secret": "네트워크 시크릿 추가 (Add Network Secret)",
+    "Never exposed inside your environment. The proxy injects this secret only on requests to allowed hosts.": "실행 환경 내부에는 절대 노출되지 않습니다. 프록시가 허용된 호스트로의 요청에만 이 시크릿을 주입합니다.",
+    "Paste a single KEY=VALUE line or fill fields below": "KEY=VALUE 한 줄을 붙여넣거나 아래 항목을 입력하세요",
+    "Name": "이름 (Name)",
+    "Secret value": "시크릿 값 (Secret value)",
+    "Allowed hosts": "허용된 호스트 (Allowed hosts)",
+    "At least one host is required (comma-separated). Leaving this empty does not allow all hosts.": "최소 1개 이상의 호스트가 필요합니다(쉼표로 구분). 비워 두어도 모든 호스트가 허용되지는 않습니다.",
+    "Auth format": "인증 형식 (Auth format)",
+    "Placeholder env var": "플레이스홀더 환경 변수 (Placeholder env var)",
+    "Your environment gets a fake placeholder value under this name. The proxy swaps in the real secret only on requests to allowed hosts.": "실행 환경에는 이 이름으로 가짜 플레이스홀더 값이 전달됩니다. 프록시가 허용된 호스트로의 요청에만 실제 시크릿으로 바꿔 넣습니다.",
+    "Add Environment Variable": "환경 변수 추가 (Add Environment Variable)",
+    "Code in the environment can read this value directly. Use Network Secrets for API keys instead.": "환경에서 실행되는 코드가 이 값을 직접 읽을 수 있습니다. API 키에는 대신 네트워크 시크릿을 사용하세요.",
+    "Key": "키 (Key)",
+    "Value": "값 (Value)",
+    "Save Variable": "변수 저장 (Save Variable)",
+    "Save Environment Variable": "환경 변수 저장 (Save Environment Variable)",
+    "Save Secret": "시크릿 저장 (Save Secret)",
+    "Save Network Secret": "네트워크 시크릿 저장 (Save Network Secret)",
+    "Enter value (hidden after saving; multiline supported)": "값 입력 (저장 후 숨겨짐, 여러 줄 입력 가능)"
 };
   const EXACT = isBilingual ? BILINGUAL_EXACT : KOREAN_EXACT;
   const PLACEHOLDERS = isBilingual ? {
@@ -1674,6 +1844,42 @@
     {
       regex: /^Send feedback as (.+)$/i,
       replacer: (...m) => "$1 계정으로 피드백 보내기".replace(/\$(\d)/g, (_, i) => m[+i])
+    },
+    {
+      regex: /^Introducing (Gemini .+)$/i,
+      replacer: (...m) => "$1 소개 (Introducing $1)".replace(/\$(\d)/g, (_, i) => m[+i])
+    },
+    {
+      regex: /^Hey\s+(.+?),\s+what\s+should\s+we\s+build\s+today\??$/i,
+      replacer: (...m) => "안녕하세요 $1님, 오늘은 무엇을 만들어 볼까요?".replace(/\$(\d)/g, (_, i) => m[+i])
+    },
+    {
+      regex: /^Hey\s+(.+?),\s+what\s+can\s+I\s+help\s+(?:you\s+)?with\s+today\??$/i,
+      replacer: (...m) => "안녕하세요 $1님, 오늘은 어떤 작업을 도와드릴까요?".replace(/\$(\d)/g, (_, i) => m[+i])
+    },
+    {
+      regex: /^Hey\s+(.+?),\s+what\s+would\s+you\s+like\s+to\s+build(?:\s+today)?\??$/i,
+      replacer: (...m) => "안녕하세요 $1님, 오늘은 무엇을 만들어 볼까요?".replace(/\$(\d)/g, (_, i) => m[+i])
+    },
+    {
+      regex: /^Hey\s+(.+?),\s+what\s+are\s+we\s+building\s+today\??$/i,
+      replacer: (...m) => "안녕하세요 $1님, 오늘은 무엇을 만들어 볼까요?".replace(/\$(\d)/g, (_, i) => m[+i])
+    },
+    {
+      regex: /^Welcome back,\s+(.+?)!?$/i,
+      replacer: (...m) => "다시 오신 것을 환영합니다, $1님!".replace(/\$(\d)/g, (_, i) => m[+i])
+    },
+    {
+      regex: /^Good morning,\s+(.+?)!?$/i,
+      replacer: (...m) => "좋은 아침입니다, $1님!".replace(/\$(\d)/g, (_, i) => m[+i])
+    },
+    {
+      regex: /^Good afternoon,\s+(.+?)!?$/i,
+      replacer: (...m) => "좋은 오후입니다, $1님!".replace(/\$(\d)/g, (_, i) => m[+i])
+    },
+    {
+      regex: /^Good evening,\s+(.+?)!?$/i,
+      replacer: (...m) => "좋은 저녁입니다, $1님!".replace(/\$(\d)/g, (_, i) => m[+i])
     }
   ] : [
     {
@@ -1727,6 +1933,42 @@
     {
       regex: /^Send feedback as (.+)$/i,
       replacer: (...m) => "$1 계정으로 피드백 보내기".replace(/\$(\d)/g, (_, i) => m[+i])
+    },
+    {
+      regex: /^Introducing (Gemini .+)$/i,
+      replacer: (...m) => "$1 소개".replace(/\$(\d)/g, (_, i) => m[+i])
+    },
+    {
+      regex: /^Hey\s+(.+?),\s+what\s+should\s+we\s+build\s+today\??$/i,
+      replacer: (...m) => "안녕하세요 $1님, 오늘은 무엇을 만들어 볼까요?".replace(/\$(\d)/g, (_, i) => m[+i])
+    },
+    {
+      regex: /^Hey\s+(.+?),\s+what\s+can\s+I\s+help\s+(?:you\s+)?with\s+today\??$/i,
+      replacer: (...m) => "안녕하세요 $1님, 오늘은 어떤 작업을 도와드릴까요?".replace(/\$(\d)/g, (_, i) => m[+i])
+    },
+    {
+      regex: /^Hey\s+(.+?),\s+what\s+would\s+you\s+like\s+to\s+build(?:\s+today)?\??$/i,
+      replacer: (...m) => "안녕하세요 $1님, 오늘은 무엇을 만들어 볼까요?".replace(/\$(\d)/g, (_, i) => m[+i])
+    },
+    {
+      regex: /^Hey\s+(.+?),\s+what\s+are\s+we\s+building\s+today\??$/i,
+      replacer: (...m) => "안녕하세요 $1님, 오늘은 무엇을 만들어 볼까요?".replace(/\$(\d)/g, (_, i) => m[+i])
+    },
+    {
+      regex: /^Welcome back,\s+(.+?)!?$/i,
+      replacer: (...m) => "다시 오신 것을 환영합니다, $1님!".replace(/\$(\d)/g, (_, i) => m[+i])
+    },
+    {
+      regex: /^Good morning,\s+(.+?)!?$/i,
+      replacer: (...m) => "좋은 아침입니다, $1님!".replace(/\$(\d)/g, (_, i) => m[+i])
+    },
+    {
+      regex: /^Good afternoon,\s+(.+?)!?$/i,
+      replacer: (...m) => "좋은 오후입니다, $1님!".replace(/\$(\d)/g, (_, i) => m[+i])
+    },
+    {
+      regex: /^Good evening,\s+(.+?)!?$/i,
+      replacer: (...m) => "좋은 저녁입니다, $1님!".replace(/\$(\d)/g, (_, i) => m[+i])
     }
   ];
 
