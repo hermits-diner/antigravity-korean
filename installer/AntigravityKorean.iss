@@ -2,7 +2,7 @@
 ; 빌드: installer\build_installer.bat 실행 → dist\ 폴더에 설치 파일이 생깁니다.
 
 #define AppName "Antigravity 한글 패치"
-#define AppVersion "2.2.1"
+#define AppVersion "2.2.2"
 #define AppPublisher "hermits-diner"
 #define AppURL "https://github.com/hermits-diner/antigravity-korean"
 
@@ -51,6 +51,7 @@ Source: "..\auto_repatch.vbs"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\auto_repatch_setup.ps1"; DestDir: "{app}"; Flags: ignoreversion
 Source: "install_core.ps1"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\docs\*.pdf"; DestDir: "{app}\docs"; Flags: ignoreversion
 Source: "..\docs\*.md"; DestDir: "{app}\docs"; Flags: ignoreversion
 Source: "..\docs\images\*.png"; DestDir: "{app}\docs\images"; Flags: ignoreversion
 

@@ -87,7 +87,12 @@ function main() {
     copyRecursive(path.join(EXT_DIR, name), path.join(stageDir, name));
   }
 
-  // 웹앱 사용설명서와 관련 스크린샷 동봉
+  // 웹앱 PDF 사용설명서 동봉 (압축 해제 후 바로 더블클릭하여 열람 가능)
+  const webPdfName = 'Antigravity_웹앱_확장프로그램_사용설명서.pdf';
+  const webPdfSrc = path.join(ROOT_DIR, 'docs', webPdfName);
+  if (fs.existsSync(webPdfSrc)) {
+    copyRecursive(webPdfSrc, path.join(stageDir, 'docs', webPdfName));
+  }
   const webGuideSrc = path.join(ROOT_DIR, 'docs', 'GUIDE_WEBAPP.md');
   if (fs.existsSync(webGuideSrc)) {
     copyRecursive(webGuideSrc, path.join(stageDir, 'docs', 'GUIDE_WEBAPP.md'));
